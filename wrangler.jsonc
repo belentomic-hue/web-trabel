@@ -1,0 +1,7 @@
+{
+  // Publica la página tal cual en Cloudflare (sin compilar). Lo que no se publica está en .assetsignore
+  "name": "trabel",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "." }
+}
