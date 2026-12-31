@@ -353,6 +353,8 @@ button.d-nodo:hover, .d-ruta li.on .d-nodo { color: var(--cobalto); }
 .d-sub { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--tinta); }
 .d-sub:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .d-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(82px, 1fr); overflow-x: auto; gap: 6px; margin-bottom: 18px; }
+.d-tabs[hidden] { display: none; }
+.d-sinf { margin: 0 0 12px; color: var(--grafito); }
 .d-tabs button { display: grid; gap: 3px; text-align: left; padding: 8px 10px; background: transparent; border: 1px solid var(--linea); color: var(--tinta); cursor: pointer; transition: border-color .2s; }
 .d-tabs button:hover { border-color: var(--tinta); }
 .d-tabs strong { font: 650 13px/1.1 var(--f-tit); font-stretch: 112%; }

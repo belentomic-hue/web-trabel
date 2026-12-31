@@ -1409,12 +1409,10 @@ pintarTotales();
     };
 
     /* ---------- La página, en el orden del viaje ----------
-       Por venir: cabecera con recorrido · datos del viaje · antes de viajar · día por día con sus lugares · gastos · recuerdos.
-       Pasado: cabecera y recuerdos, más los días, lugares o gastos que ya estén escritos. */
+       Igual en todos los viajes, pasados o por venir: cabecera con recorrido · datos del viaje · antes de viajar · día por día con sus lugares · gastos · recuerdos.
+       Cada persona elige qué llenar; lo demás queda en blanco. */
     const porVenir = v => v.estado === "construccion";
-    /* Al llegar la fecha se ocultan (sin borrarse) los pendientes y la to-do list de esa parada y, desde que parte el viaje, la maleta. Los propósitos siguen. */
     const yaLlego = f => !!f && hoy() >= fechaLocal(f);
-    const hayDias = p => p.dias.some(d => d.titulo || d.items.length);
     let diaSel = 0;
     const abiertos = new Set(["maleta"]);             // qué detalles están desplegados: lugares, maleta, gastos
     const det = (id, titulo) => `<details class="d-det" data-det="${id}" ${abiertos.has(id) ? "open" : ""}><summary class="dato">${titulo}</summary>`;
@@ -1427,7 +1425,8 @@ pintarTotales();
       return `
       <section class="d-sub d-dias" aria-label="Días">
         <h3 class="d-t dato">Día por día</h3>
-        <div class="d-tabs" role="tablist" aria-label="Elegir día">
+        ${lista.length ? "" : `<p class="d-sinf">Ponle fechas a este lugar y aquí aparecerá cada día para escribir.</p><button type="button" class="d-mas dato" data-editar>+ fechas</button>`}
+        <div class="d-tabs" ${lista.length ? "" : "hidden"} role="tablist" aria-label="Elegir día">
           ${lista.map((d, k) => `<button type="button" role="tab" id="d-tab-${k}" aria-controls="d-dia-${k}" aria-selected="${k === diaSel}" tabindex="${k === diaSel ? 0 : -1}" data-tab="${k}"><strong>Día ${k + 1}</strong><span class="dato">${esc(dia(d.fecha))}</span></button>`).join("")}
         </div>
         ${lista.map((d, k) => `
@@ -1515,7 +1514,6 @@ pintarTotales();
     const quitarVacios = (v, p) => Object.values(LISTAS).forEach(L => { const a = L.de(v, p); for (let i = a.length; i--;) if (!a[i].t && a[i] !== recien) a.splice(i, 1); });
 
     const antesDeViajar = (v, p) => {
-      const conPendientes = !yaLlego(p.desde), conMaleta = !yaLlego(v.inicio);
       const lista = tipo => {
         const L = LISTAS[tipo], pend = tipo === "pendientes";
         let xs = L.de(v, p).map((x, i) => [x, i]);
@@ -1529,10 +1527,10 @@ pintarTotales();
       const bloque = (rotulo, dentro) => `<div class="d-am"><span class="dato d-amr">${rotulo}</span><div>${dentro}</div></div>`;
       const mal = v.maleta || [];
       return `
-      <section class="d-bloque d-antes" id="d-pend" aria-label="${conPendientes ? "Antes de viajar" : "Propósitos"}">
-        <h3 class="d-t dato">${conPendientes ? "Antes de viajar" : `Propósitos en ${esc(p.lugar)}`}</h3>
-        ${conPendientes ? bloque("Pendientes", lista("pendientes")) + bloque("To-do list", lista("tareas")) + bloque("Propósitos", lista("objetivos")) : lista("objetivos")}
-        ${conMaleta ? bloque("Maleta", `${det("maleta", `${mal.filter(x => x.hecho).length} de ${mal.length} cosas listas`)}${lista("maleta")}</details>`) : ""}
+      <section class="d-bloque d-antes" id="d-pend" aria-label="Antes de viajar">
+        <h3 class="d-t dato">Antes de viajar</h3>
+        ${bloque("Pendientes", lista("pendientes")) + bloque("To-do list", lista("tareas")) + bloque("Propósitos", lista("objetivos"))}
+        ${bloque("Maleta", `${det("maleta", `${mal.filter(x => x.hecho).length} de ${mal.length} cosas listas`)}${lista("maleta")}</details>`)}
       </section>`;
     };
 
@@ -1607,11 +1605,10 @@ pintarTotales();
     const pintar = () => {
       const v = viaje, p = v.paradas[idx];
       quitarVacios(v, p);
-      const futuro = porVenir(v), conDias = futuro || hayDias(p), conLugares = futuro || p.lugares.length, conGastos = futuro || p.gastos.length;
       raiz.innerHTML = cab(v, p, idx)
-        + (futuro ? datos(v, p) + antesDeViajar(v, p) : "")
-        + (conDias || conLugares ? `<div class="d-bloque d-plan">${conDias ? dias(p) : ""}${conLugares ? lugares(p) : ""}</div>` : "")
-        + (conGastos ? gastos(v, p) : "")
+        + datos(v, p) + antesDeViajar(v, p)
+        + `<div class="d-bloque d-plan">${dias(p)}${lugares(p)}</div>`
+        + gastos(v, p)
         + recuerdos(v, p) + pie(v, idx);
       pintarAlbum();
     };
@@ -1867,7 +1864,7 @@ pintarTotales();
       </div>`;
     },
     viaje: () => cabeza(B.id ? "Editar viaje" : "Nuevo viaje") + `<form class="p-cuerpo" novalidate>
-      <p class="p-guia">Con fechas por venir, el viaje se abre para planificarlo. Si ya pasó o no tiene fechas, queda como recuerdo.</p>
+      <p class="p-guia">Agrega un viaje que viene o uno que ya hiciste. Todos se abren con las mismas secciones: llena las que quieras y deja el resto en blanco.</p>
       <fieldset><legend class="dato">Dónde vas</legend>
       ${B.paradas.map((p, i) => `<div class="p-parada">
         ${elegir("p" + i, p.donde, "Busca una ciudad, pueblo o isla", `Lugar ${i + 1}`)}
