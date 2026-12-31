@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>trabel · tu atlas de viajes</title>
+  <meta name="claude:search" content="trabel es un atlas de viajes en blanco, para que cada persona lo llene con los suyos. Se agregan viajes con sus ciudades y fechas, y aparecen como puntos en un globo hecho de guiones que se puede girar. Al entrar a un viaje, el globo se despliega en un mapa y se abre su página: transporte, alojamiento, listas, días, lugares, gastos y fotos. Se puede usar sin cuenta o entrar con correo para tener el atlas en todos los dispositivos. Estética de lámina cartográfica en papel, blanco y negro con azul cobalto.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Franja superior -->
+  <header class="franja">
+    <nav aria-label="Secciones">
+      <a class="f-ini" href="#portada"><span class="f-pts" aria-hidden="true"></span>Atlas personal</a>
+      <button type="button" data-panel="viajes">Viajes</button>
+      <button type="button" data-panel="sonados" class="f-ancho">Lugares soñados</button>
+      <button type="button" data-panel="cuenta" id="cuenta" hidden>Entrar</button>
+      <button type="button" data-panel="nuevo" class="f-mas">+ viaje</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Recorrido: la portada queda fija y, al elegir un viaje, el scroll la transforma en el mapa de la ciudad -->
+    <div class="recorrido" id="recorrido">
+    <section class="portada" id="portada">
+      <h1 class="p-marca"><span class="sr-only">trabel</span><svg viewBox="-.5 -.5 101 21" preserveAspectRatio="none" aria-hidden="true"><path d="M51 0h0M52 0h0M53 0h0M54 0h0M55 0h0M56 0h0M95 0h0M96 0h0M97 0h0M98 0h0M99 0h0M100 0h0M4 1h0M5 1h0M6 1h0M7 1h0M8 1h0M51 1h0M52 1h0M53 1h0M54 1h0M55 1h0M56 1h0M95 1h0M96 1h0M97 1h0M98 1h0M99 1h0M100 1h0M4 2h0M5 2h0M6 2h0M7 2h0M8 2h0M51 2h0M52 2h0M53 2h0M54 2h0M55 2h0M56 2h0M95 2h0M96 2h0M97 2h0M98 2h0M99 2h0M100 2h0M4 3h0M5 3h0M6 3h0M7 3h0M8 3h0M51 3h0M52 3h0M53 3h0M54 3h0M55 3h0M56 3h0M95 3h0M96 3h0M97 3h0M98 3h0M99 3h0M100 3h0M3 4h0M4 4h0M5 4h0M6 4h0M7 4h0M8 4h0M51 4h0M52 4h0M53 4h0M54 4h0M55 4h0M56 4h0M95 4h0M96 4h0M97 4h0M98 4h0M99 4h0M100 4h0M3 5h0M4 5h0M5 5h0M6 5h0M7 5h0M8 5h0M24 5h0M25 5h0M26 5h0M35 5h0M36 5h0M37 5h0M38 5h0M39 5h0M40 5h0M41 5h0M51 5h0M52 5h0M53 5h0M54 5h0M55 5h0M56 5h0M61 5h0M62 5h0M63 5h0M64 5h0M80 5h0M81 5h0M82 5h0M83 5h0M84 5h0M85 5h0M95 5h0M96 5h0M97 5h0M98 5h0M99 5h0M100 5h0M0 6h0M1 6h0M2 6h0M3 6h0M4 6h0M5 6h0M6 6h0M7 6h0M8 6h0M9 6h0M10 6h0M11 6h0M12 6h0M16 6h0M17 6h0M18 6h0M19 6h0M22 6h0M23 6h0M24 6h0M25 6h0M26 6h0M27 6h0M31 6h0M32 6h0M33 6h0M34 6h0M35 6h0M36 6h0M37 6h0M38 6h0M39 6h0M40 6h0M41 6h0M42 6h0M43 6h0M44 6h0M51 6h0M52 6h0M53 6h0M54 6h0M55 6h0M56 6h0M58 6h0M59 6h0M60 6h0M61 6h0M62 6h0M63 6h0M64 6h0M65 6h0M66 6h0M76 6h0M77 6h0M78 6h0M79 6h0M80 6h0M81 6h0M82 6h0M83 6h0M84 6h0M85 6h0M86 6h0M87 6h0M88 6h0M95 6h0M96 6h0M97 6h0M98 6h0M99 6h0M100 6h0M0 7h0M1 7h0M2 7h0M3 7h0M4 7h0M5 7h0M6 7h0M7 7h0M8 7h0M9 7h0M10 7h0M11 7h0M12 7h0M16 7h0M17 7h0M18 7h0M19 7h0M20 7h0M21 7h0M22 7h0M23 7h0M24 7h0M25 7h0M26 7h0M27 7h0M30 7h0M31 7h0M32 7h0M33 7h0M34 7h0M35 7h0M36 7h0M37 7h0M38 7h0M39 7h0M40 7h0M41 7h0M42 7h0M43 7h0M44 7h0M45 7h0M51 7h0M52 7h0M53 7h0M54 7h0M55 7h0M56 7h0M57 7h0M58 7h0M59 7h0M60 7h0M61 7h0M62 7h0M63 7h0M64 7h0M65 7h0M66 7h0M67 7h0M75 7h0M76 7h0M77 7h0M78 7h0M79 7h0M80 7h0M81 7h0M82 7h0M83 7h0M84 7h0M85 7h0M86 7h0M87 7h0M88 7h0M89 7h0M95 7h0M96 7h0M97 7h0M98 7h0M99 7h0M100 7h0M0 8h0M1 8h0M2 8h0M3 8h0M4 8h0M5 8h0M6 8h0M7 8h0M8 8h0M9 8h0M10 8h0M11 8h0M12 8h0M16 8h0M17 8h0M18 8h0M19 8h0M20 8h0M21 8h0M22 8h0M23 8h0M24 8h0M25 8h0M26 8h0M27 8h0M29 8h0M30 8h0M31 8h0M32 8h0M33 8h0M34 8h0M35 8h0M36 8h0M37 8h0M38 8h0M39 8h0M40 8h0M41 8h0M42 8h0M43 8h0M44 8h0M45 8h0M46 8h0M51 8h0M52 8h0M53 8h0M54 8h0M55 8h0M56 8h0M57 8h0M58 8h0M59 8h0M60 8h0M61 8h0M62 8h0M63 8h0M64 8h0M65 8h0M66 8h0M67 8h0M68 8h0M74 8h0M75 8h0M76 8h0M77 8h0M78 8h0M79 8h0M80 8h0M81 8h0M82 8h0M83 8h0M84 8h0M85 8h0M86 8h0M87 8h0M88 8h0M89 8h0M90 8h0M95 8h0M96 8h0M97 8h0M98 8h0M99 8h0M100 8h0M3 9h0M4 9h0M5 9h0M6 9h0M7 9h0M8 9h0M16 9h0M17 9h0M18 9h0M19 9h0M20 9h0M21 9h0M22 9h0M23 9h0M24 9h0M25 9h0M26 9h0M27 9h0M29 9h0M30 9h0M31 9h0M32 9h0M33 9h0M34 9h0M41 9h0M42 9h0M43 9h0M44 9h0M45 9h0M46 9h0M51 9h0M52 9h0M53 9h0M54 9h0M55 9h0M56 9h0M57 9h0M58 9h0M59 9h0M61 9h0M62 9h0M63 9h0M64 9h0M65 9h0M66 9h0M67 9h0M68 9h0M69 9h0M73 9h0M74 9h0M75 9h0M76 9h0M77 9h0M78 9h0M79 9h0M85 9h0M86 9h0M87 9h0M88 9h0M89 9h0M90 9h0M91 9h0M95 9h0M96 9h0M97 9h0M98 9h0M99 9h0M100 9h0M3 10h0M4 10h0M5 10h0M6 10h0M7 10h0M8 10h0M16 10h0M17 10h0M18 10h0M19 10h0M20 10h0M21 10h0M22 10h0M41 10h0M42 10h0M43 10h0M44 10h0M45 10h0M46 10h0M51 10h0M52 10h0M53 10h0M54 10h0M55 10h0M56 10h0M57 10h0M64 10h0M65 10h0M66 10h0M67 10h0M68 10h0M69 10h0M73 10h0M74 10h0M75 10h0M76 10h0M77 10h0M78 10h0M86 10h0M87 10h0M88 10h0M89 10h0M90 10h0M91 10h0M95 10h0M96 10h0M97 10h0M98 10h0M99 10h0M100 10h0M3 11h0M4 11h0M5 11h0M6 11h0M7 11h0M8 11h0M16 11h0M17 11h0M18 11h0M19 11h0M20 11h0M21 11h0M38 11h0M39 11h0M40 11h0M41 11h0M42 11h0M43 11h0M44 11h0M45 11h0M46 11h0M51 11h0M52 11h0M53 11h0M54 11h0M55 11h0M56 11h0M64 11h0M65 11h0M66 11h0M67 11h0M68 11h0M69 11h0M72 11h0M73 11h0M74 11h0M75 11h0M76 11h0M77 11h0M78 11h0M79 11h0M80 11h0M81 11h0M82 11h0M83 11h0M84 11h0M85 11h0M86 11h0M87 11h0M88 11h0M89 11h0M90 11h0M91 11h0M92 11h0M95 11h0M96 11h0M97 11h0M98 11h0M99 11h0M100 11h0M3 12h0M4 12h0M5 12h0M6 12h0M7 12h0M8 12h0M16 12h0M17 12h0M18 12h0M19 12h0M20 12h0M21 12h0M31 12h0M32 12h0M33 12h0M34 12h0M35 12h0M36 12h0M37 12h0M38 12h0M39 12h0M40 12h0M41 12h0M42 12h0M43 12h0M44 12h0M45 12h0M46 12h0M51 12h0M52 12h0M53 12h0M54 12h0M55 12h0M56 12h0M64 12h0M65 12h0M66 12h0M67 12h0M68 12h0M69 12h0M72 12h0M73 12h0M74 12h0M75 12h0M76 12h0M77 12h0M78 12h0M79 12h0M80 12h0M81 12h0M82 12h0M83 12h0M84 12h0M85 12h0M86 12h0M87 12h0M88 12h0M89 12h0M90 12h0M91 12h0M92 12h0M95 12h0M96 12h0M97 12h0M98 12h0M99 12h0M100 12h0M3 13h0M4 13h0M5 13h0M6 13h0M7 13h0M8 13h0M16 13h0M17 13h0M18 13h0M19 13h0M20 13h0M29 13h0M30 13h0M31 13h0M32 13h0M33 13h0M34 13h0M35 13h0M36 13h0M37 13h0M38 13h0M39 13h0M40 13h0M41 13h0M42 13h0M43 13h0M44 13h0M45 13h0M46 13h0M51 13h0M52 13h0M53 13h0M54 13h0M55 13h0M56 13h0M65 13h0M66 13h0M67 13h0M68 13h0M69 13h0M72 13h0M73 13h0M74 13h0M75 13h0M76 13h0M77 13h0M78 13h0M79 13h0M80 13h0M81 13h0M82 13h0M83 13h0M84 13h0M85 13h0M86 13h0M87 13h0M88 13h0M89 13h0M90 13h0M91 13h0M92 13h0M95 13h0M96 13h0M97 13h0M98 13h0M99 13h0M100 13h0M3 14h0M4 14h0M5 14h0M6 14h0M7 14h0M8 14h0M16 14h0M17 14h0M18 14h0M19 14h0M20 14h0M29 14h0M30 14h0M31 14h0M32 14h0M33 14h0M34 14h0M35 14h0M36 14h0M41 14h0M42 14h0M43 14h0M44 14h0M45 14h0M46 14h0M51 14h0M52 14h0M53 14h0M54 14h0M55 14h0M56 14h0M64 14h0M65 14h0M66 14h0M67 14h0M68 14h0M69 14h0M72 14h0M73 14h0M74 14h0M75 14h0M76 14h0M77 14h0M78 14h0M95 14h0M96 14h0M97 14h0M98 14h0M99 14h0M100 14h0M3 15h0M4 15h0M5 15h0M6 15h0M7 15h0M8 15h0M16 15h0M17 15h0M18 15h0M19 15h0M20 15h0M28 15h0M29 15h0M30 15h0M31 15h0M32 15h0M33 15h0M41 15h0M42 15h0M43 15h0M44 15h0M45 15h0M46 15h0M51 15h0M52 15h0M53 15h0M54 15h0M55 15h0M56 15h0M57 15h0M64 15h0M65 15h0M66 15h0M67 15h0M68 15h0M69 15h0M73 15h0M74 15h0M75 15h0M76 15h0M77 15h0M78 15h0M87 15h0M88 15h0M89 15h0M90 15h0M91 15h0M95 15h0M96 15h0M97 15h0M98 15h0M99 15h0M100 15h0M3 16h0M4 16h0M5 16h0M6 16h0M7 16h0M8 16h0M16 16h0M17 16h0M18 16h0M19 16h0M20 16h0M28 16h0M29 16h0M30 16h0M31 16h0M32 16h0M33 16h0M41 16h0M42 16h0M43 16h0M44 16h0M45 16h0M46 16h0M51 16h0M52 16h0M53 16h0M54 16h0M55 16h0M56 16h0M57 16h0M58 16h0M62 16h0M63 16h0M64 16h0M65 16h0M66 16h0M67 16h0M68 16h0M69 16h0M73 16h0M74 16h0M75 16h0M76 16h0M77 16h0M78 16h0M86 16h0M87 16h0M88 16h0M89 16h0M90 16h0M91 16h0M95 16h0M96 16h0M97 16h0M98 16h0M99 16h0M100 16h0M3 17h0M4 17h0M5 17h0M6 17h0M7 17h0M8 17h0M9 17h0M10 17h0M11 17h0M12 17h0M16 17h0M17 17h0M18 17h0M19 17h0M20 17h0M28 17h0M29 17h0M30 17h0M31 17h0M32 17h0M33 17h0M34 17h0M35 17h0M37 17h0M38 17h0M39 17h0M40 17h0M41 17h0M42 17h0M43 17h0M44 17h0M45 17h0M46 17h0M47 17h0M48 17h0M49 17h0M51 17h0M52 17h0M53 17h0M54 17h0M55 17h0M56 17h0M57 17h0M58 17h0M59 17h0M60 17h0M61 17h0M62 17h0M63 17h0M64 17h0M65 17h0M66 17h0M67 17h0M68 17h0M73 17h0M74 17h0M75 17h0M76 17h0M77 17h0M78 17h0M79 17h0M80 17h0M81 17h0M83 17h0M84 17h0M85 17h0M86 17h0M87 17h0M88 17h0M89 17h0M90 17h0M91 17h0M95 17h0M96 17h0M97 17h0M98 17h0M99 17h0M100 17h0M3 18h0M4 18h0M5 18h0M6 18h0M7 18h0M8 18h0M9 18h0M10 18h0M11 18h0M12 18h0M16 18h0M17 18h0M18 18h0M19 18h0M20 18h0M28 18h0M29 18h0M30 18h0M31 18h0M32 18h0M33 18h0M34 18h0M35 18h0M36 18h0M37 18h0M38 18h0M39 18h0M40 18h0M41 18h0M42 18h0M43 18h0M44 18h0M45 18h0M46 18h0M47 18h0M48 18h0M49 18h0M51 18h0M52 18h0M53 18h0M54 18h0M55 18h0M56 18h0M57 18h0M58 18h0M59 18h0M60 18h0M61 18h0M62 18h0M63 18h0M64 18h0M65 18h0M66 18h0M67 18h0M68 18h0M74 18h0M75 18h0M76 18h0M77 18h0M78 18h0M79 18h0M80 18h0M81 18h0M82 18h0M83 18h0M84 18h0M85 18h0M86 18h0M87 18h0M88 18h0M89 18h0M90 18h0M95 18h0M96 18h0M97 18h0M98 18h0M99 18h0M100 18h0M4 19h0M5 19h0M6 19h0M7 19h0M8 19h0M9 19h0M10 19h0M11 19h0M12 19h0M16 19h0M17 19h0M18 19h0M19 19h0M20 19h0M29 19h0M30 19h0M31 19h0M32 19h0M33 19h0M34 19h0M35 19h0M36 19h0M37 19h0M38 19h0M39 19h0M40 19h0M42 19h0M43 19h0M44 19h0M45 19h0M46 19h0M47 19h0M48 19h0M49 19h0M51 19h0M52 19h0M53 19h0M54 19h0M55 19h0M58 19h0M59 19h0M60 19h0M61 19h0M62 19h0M63 19h0M64 19h0M65 19h0M66 19h0M67 19h0M76 19h0M77 19h0M78 19h0M79 19h0M80 19h0M81 19h0M82 19h0M83 19h0M84 19h0M85 19h0M86 19h0M87 19h0M88 19h0M89 19h0M95 19h0M96 19h0M97 19h0M98 19h0M99 19h0M100 19h0M6 20h0M7 20h0M8 20h0M9 20h0M10 20h0M11 20h0M12 20h0M16 20h0M17 20h0M18 20h0M19 20h0M20 20h0M31 20h0M32 20h0M33 20h0M34 20h0M35 20h0M36 20h0M37 20h0M38 20h0M43 20h0M44 20h0M45 20h0M46 20h0M47 20h0M48 20h0M51 20h0M52 20h0M53 20h0M54 20h0M59 20h0M60 20h0M61 20h0M62 20h0M63 20h0M64 20h0M65 20h0M78 20h0M79 20h0M80 20h0M81 20h0M82 20h0M83 20h0M84 20h0M85 20h0M86 20h0M96 20h0M97 20h0M98 20h0M99 20h0M100 20h0"/></svg></h1>
+      <div class="p-texto">
+        <p class="p-frase">tu recorrido x el mundo</p>
+        <p class="p-bajada" id="bajada"></p>
+        <button type="button" class="p-primero" id="primero" data-panel="nuevo" hidden>Agrega tu primer viaje</button>
+      </div>
+
+      <div class="globo" id="globo">
+        <canvas id="globoCanvas" role="img" aria-label="Globo con todos los lugares visitados. Arrastra para girarlo; aprieta un punto para ver sus viajes."></canvas>
+        <span class="dato g-n">90° N</span>
+        <span class="dato g-s">90° S</span>
+        <span class="dato g-o">—</span>
+        <span class="dato g-e">—</span>
+        <div class="g-nota" hidden></div>
+        <i class="g-hilo" hidden aria-hidden="true"></i>
+        <div class="g-ficha" hidden role="dialog" aria-label="Lugar"></div>
+        <ul class="sr-only" id="globoLista" aria-label="Lugares del globo"></ul>
+      </div>
+
+      <div class="p-giro">
+        <svg viewBox="0 0 96 26" aria-hidden="true"><ellipse cx="48" cy="11" rx="46" ry="9.5"/><circle r="3.4"/></svg>
+        <span id="globoCoord">Arrastra para girar · doble clic para acercar</span>
+      </div>
+      <div class="p-ley">
+        <span><i class="l-v"></i>visitado</span>
+        <span><i class="l-c"></i>en construcción</span>
+        <span><i class="l-s"></i>soñado</span>
+      </div>
+      <div class="p-pie">
+        <button class="ev-ir" type="button" hidden><span class="ev-ir-txt">Entrar</span><span class="ev-flecha" aria-hidden="true">↓</span></button>
+      </div>
+      <div class="g-zoom" aria-label="Zoom del globo">
+        <button class="g-menos" aria-label="Alejar">−</button>
+        <span class="g-nivel">×1.0</span>
+        <button class="g-mas" aria-label="Acercar">+</button>
+      </div>
+      <div class="totales" id="totales"></div>
+      <!-- Transición al viaje -->
+      <canvas class="ev-canvas" id="evCanvas" aria-hidden="true"></canvas>
+      <div class="ev-titulo" hidden>
+        <span class="dato ev-num"></span>
+        <h2 class="ev-lugar"></h2>
+        <p class="ev-frase" contenteditable="true" spellcheck="false"></p>
+      </div>
+      <button class="ev-volver dato" type="button" hidden>↑ Volver al mundo</button>
+    </section>
+    <!-- Destino: aparece al bajar, sobre el mapa de la ciudad que se sigue acercando -->
+    <section class="destino" id="destino" hidden aria-label="Destino"></section>
+    </div>
+  </main>
+
+  <!-- Panel para crear y editar -->
+  <dialog class="panel" id="panel" aria-labelledby="panelTitulo"></dialog>
+
+
+  <script src="assets/tierra.js"></script>
+  <script src="assets/fronteras.js"></script>
+  <script src="nube.js"></script>
+  <script src="assets/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
