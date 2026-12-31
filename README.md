@@ -2,7 +2,7 @@
 
 Un atlas de viajes en blanco: cada persona agrega sus viajes, y aparecen en un globo hecho de guiones.
 
-**Página:** https://belentomic-hue.github.io/web-trabel/
+**Página:** https://web-trabel.ordenmental.workers.dev/
 
 - Funciona sin cuenta (guarda en el navegador) o con cuenta (guarda en Supabase, igual en todos los dispositivos).
 - Es una página estática, sin compilación: `index.html`, `style.css`, `script.js` y `assets/`.
