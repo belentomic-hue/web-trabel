@@ -4,7 +4,7 @@
 
 /* ===================== 1. Datos y cálculos ===================== */
 /* Todo lo que escribe la persona queda en su navegador (localStorage "atlas:datos"; las fotos, en IndexedDB "atlas-fotos").
-   viaje: { id, titulo, origen, moneda, pendientes, maleta, vuelta, paradas: [{ id, lugar, pais, lat, lon, desde, hasta, ida, alojamiento, dias, objetivos, tareas, lugares, gastos, notas, frase }] }
+   viaje: { id, titulo, origen, moneda, pendientes, maleta, vuelta, paradas: [{ id, lugar, pais, lat, lon, desde, hasta, ida, alojamiento, dias, objetivos, tareas, lugares, gastos, notas, frase, clima, emergencias }] }
    Lo demás (número, inicio, fin, estado, tramos) se calcula en ordenar(). */
 const TRABEL = { viajes: [], sonados: [], ajustes: { casa: null, moneda: { de: "EUR", a: "", cambio: 1 } } };
 
@@ -36,7 +36,7 @@ const limpiarViaje = v => {
     const l = limpiarLugar(p); if (!l) return null;
     const desde = fechaOk(p.desde), hasta = fechaOk(p.hasta);
     return { ...l, id: idOk(p.id), desde, hasta: desde ? (hasta >= desde ? hasta : desde) : "",
-      ida: limpiarTramo(p.ida), alojamiento: limpiarCampos(p.alojamiento, CAMPOS_ALOJ), frase: texto(p.frase),
+      ida: limpiarTramo(p.ida), alojamiento: limpiarCampos(p.alojamiento, CAMPOS_ALOJ), frase: texto(p.frase), ...(texto(p.clima).trim() ? { clima: texto(p.clima) } : {}), ...(texto(p.emergencias).trim() ? { emergencias: texto(p.emergencias) } : {}),
       dias: lista(p.dias).filter(d => fechaOk(d.fecha)).map(d => ({ fecha: d.fecha, titulo: texto(d.titulo), items: lista(d.items).map(x => texto(x)).filter(Boolean) })),
       objetivos: limpiarItems(p.objetivos), tareas: limpiarItems(p.tareas), notas: lista(p.notas).map(x => texto(x)).filter(Boolean),
       lugares: lista(p.lugares).map(x => ({ nombre: texto(x.nombre, 200), tipo: texto(x.tipo, 40), nota: texto(x.nota, 400) })).filter(x => x.nombre),
@@ -1497,6 +1497,8 @@ pintarTotales();
           </article>` : falta("alojamiento", "Duermes", "+ dónde duermes")}
           ${viajeEn("salida", "Te vas", tr[p.sale], "+ cómo te vas")}
         </div>
+        <div class="d-am"><span class="dato d-amr">Clima</span><p class="d-clima" contenteditable="true" data-campo="clima" data-ph="Temperatura, lluvia, qué ropa llevar">${esc(p.clima || "")}</p></div>
+        <div class="d-am"><span class="dato d-amr">Emergencias</span><p contenteditable="true" data-campo="emergencias" data-ph="Número de emergencias del lugar">${esc(p.emergencias || "")}</p></div>
         <div class="d-am"><span class="dato d-amr">Notas</span>
           <ul class="d-check d-nl">${(p.notas && p.notas.length ? p.notas : [""]).map((t, k) => `<li data-n="${k}"><span class="d-x" contenteditable="true" data-ph="Una dirección, un teléfono, una clave…">${esc(t)}</span></li>`).join("")}</ul>
         </div>
@@ -1678,6 +1680,7 @@ pintarTotales();
       else if (t.dataset.mon) { viaje.moneda[t.dataset.mon] = t.value; if (viaje.moneda.a === viaje.moneda.de) viaje.moneda.a = ""; viaje.moneda.cambio = 1; TRABEL.ajustes.moneda = { ...viaje.moneda }; const y = scrollY; pintar(); scrollTo({ top: y, behavior: "instant" }); }
       else if (t.closest(".d-nuevo")) return;
       else if (t.closest("[data-lista]")) { const { x } = itemDe(t); if (t.classList.contains("d-fp")) x.fecha = t.value; else x.t = t.textContent.trim(); }
+      else if (t.dataset.campo) { const x = t.textContent.trim(); if (x) parada()[t.dataset.campo] = x; else { delete parada()[t.dataset.campo]; t.textContent = ""; } }
       else if (t.closest(".d-nl")) { parada().notas = [...raiz.querySelectorAll(".d-nl .d-x")].map(x => x.textContent.trim()).filter(Boolean); }
       else if (t.closest(".d-tabla tbody")) {
         const tr = t.closest("tr"), g = parada().gastos[+tr.dataset.g];
@@ -1725,7 +1728,7 @@ pintarTotales();
     raiz.addEventListener("keydown", e => {
       const t = e.target;
       if (!t.isContentEditable) return;
-      if (t.matches(".d-ge, .d-cambio, .d-gc, .d-dia-t, .d-frase") && e.key === "Enter") { e.preventDefault(); t.blur(); return; }
+      if (t.matches(".d-ge, .d-cambio, .d-gc, .d-dia-t, .d-frase, [data-campo]") && e.key === "Enter") { e.preventDefault(); t.blur(); return; }
       const it = itemDe(t);
       if (it) {
         if (e.key === "Enter") { e.preventDefault(); if (it.x.t) agregar(it.tipo, it.i + 1); else t.blur(); }
